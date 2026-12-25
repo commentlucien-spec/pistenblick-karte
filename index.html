@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1467a8" />
+    <title>Pistenblick (Prototyp)</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="icon-192.png" />
+    <link rel="apple-touch-icon" href="icon-180.png" />
+    <link rel="manifest" href="app.webmanifest" />
+    <script type="module" crossorigin src="./assets/index-tKBH22qo.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/simulation-DsvyDYVd.js">
+    <link rel="stylesheet" crossorigin href="./assets/simulation-pQKfOyKU.css">
+  </head>
+  <body>
+    <main id="app">
+      <section id="karte" aria-label="Karte">
+        <header>
+          <h1>Pistenblick <small>Prototyp</small></h1>
+          <p id="quelle" hidden>Demo-Daten, nicht live</p>
+        </header>
+        <div id="knoepfe">
+          <button type="button" id="ausblenden" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="3" /><path class="durch" d="M4 20 20 4" /></svg>
+            <span>Geschlossene ausblenden</span>
+          </button>
+          <button type="button" id="zu-mir" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" /><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22" /></svg>
+            <span>Zu mir</span>
+          </button>
+        </div>
+      </section>
+      <aside id="leiste">
+        <section id="simulation" hidden aria-label="Simulation">
+          <div class="zeile">
+            <strong>Simulation, kein echtes GPS</strong>
+            <button type="button" id="sim-pause">Pause</button>
+            <button type="button" id="sim-regler" aria-expanded="false" aria-controls="sim-einstellungen">Regler</button>
+          </div>
+          <div id="sim-einstellungen" hidden>
+            <label class="breit">Fahrt
+              <select id="sim-fahrt">
+                <option value="16">Lift, dann Piste 16</option>
+                <option value="17">Lift, dann Piste 17</option>
+                <option value="gpx" hidden>Eigene Aufzeichnung</option>
+              </select>
+            </label>
+            <label><span>Tempo: <output id="sim-tempo-wert"></output></span>
+              <input type="range" id="sim-tempo" min="1" max="40" value="10" />
+            </label>
+            <label><span>GPS-Fehler: <output id="sim-fehler-wert"></output></span>
+              <input type="range" id="sim-fehler" min="3" max="80" value="8" />
+            </label>
+            <label class="haken"><input type="checkbox" id="sim-wahr" /> Wirklichen Ort zeigen</label>
+            <div class="zeile">
+              <label class="knopf">Datei laden<input type="file" id="sim-gpx" accept=".gpx,.json,application/gpx+xml,application/json" /></label>
+              <button type="button" id="sim-ende">Beenden</button>
+            </div>
+            <p id="sim-meldung" role="alert"></p>
+          </div>
+        </section>
+        <section id="test" hidden aria-label="Testprotokoll">
+          <div class="zeile">
+            <p><strong id="test-stand"></strong><span id="test-zahl"></span></p>
+            <button type="button" id="test-start"></button>
+          </div>
+          <div id="test-laeuft" hidden>
+            <button type="button" id="test-falsch">Punkt stimmt nicht</button>
+            <button type="button" id="test-stimmt">Punkt stimmt</button>
+            <button type="button" id="test-tasche">In die Tasche</button>
+          </div>
+          <div id="test-ruht">
+            <div class="zeile">
+              <button type="button" id="test-export">Exportieren</button>
+              <button type="button" id="test-loeschen">Löschen</button>
+            </div>
+            <p class="klein">Bleibt auf deinem Handy, bis du es exportierst.</p>
+            <p class="klein"><span id="offline"></span>, <span id="app-version"></span></p>
+          </div>
+          <p id="test-meldung" role="status"></p>
+        </section>
+        <section id="info">
+          <div id="zeichen" aria-hidden="true"></div>
+          <div id="text" aria-live="polite">
+            <p id="vor"></p>
+            <h2 id="titel"></h2>
+            <p id="nach"></p>
+          </div>
+          <button type="button" id="zu" aria-label="Schliessen" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></svg>
+          </button>
+          <div id="starts">
+            <button type="button" id="standort-an">Standort anzeigen</button>
+            <button type="button" id="sim-start">Simulation</button>
+          </div>
+        </section>
+        <footer>
+          <p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>, Höhen © swisstopo</p>
+          <button type="button" id="standort-aus" hidden>Standort aus</button>
+          <button type="button" id="test-an" aria-expanded="false" aria-controls="test">Testprotokoll</button>
+        </footer>
+      </aside>
+      <dialog id="hinweis" aria-labelledby="hinweis-titel">
+        <h2 id="hinweis-titel">Prototyp</h2>
+        <p>Es gelten immer die Schilder und Sperrungen vor Ort. Bitte nur im Stehen aufs Handy schauen.</p>
+        <p class="klein">Keine offizielle App des Skigebiets.</p>
+        <form method="dialog"><button>Verstanden</button></form>
+      </dialog>
+      <dialog id="loeschfrage" aria-labelledby="loesch-titel">
+        <h2 id="loesch-titel">Protokoll löschen?</h2>
+        <p>Alle aufgezeichneten Fahrten auf diesem Gerät gehen verloren.</p>
+        <form method="dialog"><button value="nein">Behalten</button><button value="ja" class="leise">Löschen</button></form>
+      </dialog>
+      <div id="tasche" hidden>
+        <p>Aufzeichnung läuft. Lass den Bildschirm an und drücke nicht auf die Seitentaste.</p>
+        <button type="button" id="tasche-auf">Zum Entsperren gedrückt halten</button>
+      </div>
+    </main>
+  </body>
+</html>
