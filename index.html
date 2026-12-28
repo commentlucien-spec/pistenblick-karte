@@ -9,9 +9,9 @@
     <link rel="icon" href="icon-192.png" />
     <link rel="apple-touch-icon" href="icon-180.png" />
     <link rel="manifest" href="app.webmanifest" />
-    <script type="module" crossorigin src="./assets/index-CKYrZPFp.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/simulation-BM19q1rE.js">
-    <link rel="stylesheet" crossorigin href="./assets/simulation--iaJnPIM.css">
+    <script type="module" crossorigin src="./assets/index--WfyM5BG.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/svg-DUIgkr5b.js">
+    <link rel="stylesheet" crossorigin href="./assets/svg-BcA_p3YC.css">
   </head>
   <body>
     <main id="app">
@@ -32,6 +32,10 @@
           <button type="button" id="zu-mir" aria-pressed="false">
             <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5" /><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22" /></svg>
             <span>Zu mir</span>
+          </button>
+          <button type="button" id="teilen-an" aria-pressed="false" aria-controls="teilen">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.500" /><path d="M2.500 19.500c0-4 3-6 6.500-6s6.500 2 6.500 6M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14c2.200.8 3.500 2.700 3.500 5.500" /></svg>
+            <span>Standort teilen</span>
           </button>
         </div>
       </section>
@@ -65,6 +69,13 @@
             </div>
             <p id="sim-meldung" role="alert"></p>
           </div>
+        </section>
+        <section id="teilen" hidden aria-label="Standort teilen">
+          <div class="zeile">
+            <p><strong>Erfundene Kollegen (Demo)</strong><span>Es wird kein Standort verschickt.</span></p>
+            <button type="button" id="teilen-aus">Beenden</button>
+          </div>
+          <div id="teilen-liste"></div>
         </section>
         <section id="test" hidden aria-label="Testprotokoll">
           <div class="zeile">
