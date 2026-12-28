@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1467a8">
+<meta name="robots" content="noindex">
+<title>Pistenblick: der Film (Prototyp)</title>
+<meta name="description" content="Der eigene Standort, direkt auf dem Panorama. Ein Prototyp in 28 Sekunden.">
+<meta property="og:title" content="Pistenblick: der Film">
+<meta property="og:description" content="Der eigene Standort, direkt auf dem Panorama. Ein Prototyp in 28 Sekunden.">
+<meta property="og:image" content="https://commentlucien-spec.github.io/pistenblick-karte/film/vorschau.jpg">
+<link rel="icon" href="icon-192.png">
+<style>
+@font-face{font-family:Titel;font-weight:700;src:url(film/titel.woff2)}
+@font-face{font-family:Text;font-weight:600;src:url(film/text.woff2)}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:28px 20px;background:#1467a8;color:#fff;font:600 17px/1.45 Text,Arial,sans-serif}
+main,footer{width:100%;max-width:min(1100px,calc((100vh - 270px)*16/9));min-width:min(100%,560px);margin:0 auto}
+h1{font:700 clamp(38px,6vw,60px)/1 Titel,'Arial Narrow',sans-serif}
+.kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-bottom:18px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#0d2c4a}
+.knopf{display:inline-block;margin-top:20px;padding:16px 26px;background:#ffd637;color:#0d2c4a;font-size:19px;text-decoration:none}
+.knopf:hover{background:#fff}
+a:focus-visible,video:focus-visible{outline:4px solid #fff;outline-offset:3px}
+footer{margin-top:24px;font-size:14px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<div class="kopf"><h1>Pistenblick</h1><p>Der eigene Standort, direkt auf dem Panorama</p></div>
+<video controls playsinline preload="metadata" poster="film/start.jpg" src="film/pistenblick-film.mp4" aria-label="Film über Pistenblick, 28 Sekunden, nur Geräusche, ohne Sprache"></video>
+<a class="knopf" href="./">App ausprobieren</a>
+</main>
+<footer>Prototyp, keine offizielle App des Skigebiets. Kartendaten © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>, Höhen © swisstopo</footer>
+</body>
+</html>
