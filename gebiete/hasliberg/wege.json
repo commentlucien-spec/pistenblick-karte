@@ -1,0 +1,29 @@
+{
+  "hinweis": "Fahrzeiten der Lifte aus OpenStreetMap (aerialway:duration). Wo sie fehlen, rechnet die App mit der Länge. Talfahrt bei Gondel und Luftseilbahn ist angenommen, nicht bestätigt.",
+  "orte": [
+    { "id": "ort-planplatten", "name": "Planplatten", "bei": ["lift-i", 1] },
+    { "id": "ort-maegisalp", "name": "Mägisalp", "bei": ["lift-i", 0] },
+    { "id": "ort-kaeserstatt", "name": "Käserstatt", "bei": ["lift-a", 1] },
+    { "id": "ort-glogghues", "name": "Glogghüs", "bei": ["lift-k", 1] },
+    { "id": "ort-haeaeggen", "name": "Hääggen", "bei": ["lift-j", 1] },
+    { "id": "ort-hohstraess", "name": "Hohsträss", "bei": ["lift-b", 1] },
+    { "id": "ort-bidmi", "name": "Bidmi", "bei": ["lift-f", 1] },
+    { "id": "ort-reuti", "name": "Reuti", "bei": ["lift-e", 1] },
+    { "id": "ort-wasserwendi", "name": "Wasserwendi", "bei": ["lift-a", 0] },
+    { "id": "ort-meiringen", "name": "Meiringen", "bei": ["lift-e", 0] }
+  ],
+  "lifte": {
+    "lift-a": { "minuten": 10, "talfahrt": true },
+    "lift-b": { "minuten": 5 },
+    "lift-d": { "minuten": 3 },
+    "lift-e": { "minuten": 7, "talfahrt": true },
+    "lift-f": { "minuten": 5, "talfahrt": true },
+    "lift-g": { "minuten": 5, "talfahrt": true },
+    "lift-h": { "minuten": 4.5 },
+    "lift-i": { "minuten": 7, "talfahrt": true },
+    "lift-j": { "minuten": 5 },
+    "lift-k": { "minuten": 6 },
+    "lift-l": { "minuten": 8 },
+    "lift-m": { "minuten": 6 }
+  }
+}

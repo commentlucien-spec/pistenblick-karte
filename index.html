@@ -9,9 +9,9 @@
     <link rel="icon" href="icon-192.png" />
     <link rel="apple-touch-icon" href="icon-180.png" />
     <link rel="manifest" href="app.webmanifest" />
-    <script type="module" crossorigin src="./assets/index-tKBH22qo.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/simulation-DsvyDYVd.js">
-    <link rel="stylesheet" crossorigin href="./assets/simulation-pQKfOyKU.css">
+    <script type="module" crossorigin src="./assets/index-B0rdZzl7.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/simulation-DpLAUU36.js">
+    <link rel="stylesheet" crossorigin href="./assets/simulation-D5gQ2Z50.css">
   </head>
   <body>
     <main id="app">
@@ -21,6 +21,10 @@
           <p id="quelle" hidden>Demo-Daten, nicht live</p>
         </header>
         <div id="knoepfe">
+          <button type="button" id="weg-an" aria-expanded="false" aria-controls="wegweiser">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="5.5" cy="18.500" r="2.500" /><path d="M8 18.500h7a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h9M15.500 1.500l3 3-3 3" /></svg>
+            <span>Weg finden</span>
+          </button>
           <button type="button" id="ausblenden" aria-pressed="false">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="3" /><path class="durch" d="M4 20 20 4" /></svg>
             <span>Geschlossene ausblenden</span>
@@ -41,8 +45,10 @@
           <div id="sim-einstellungen" hidden>
             <label class="breit">Fahrt
               <select id="sim-fahrt">
-                <option value="16">Lift, dann Piste 16</option>
-                <option value="17">Lift, dann Piste 17</option>
+                <option value="quer">Quer durchs Gebiet (Zufall)</option>
+                <option value="16">Eagle-Express, dann Piste 16</option>
+                <option value="17">Eagle-Express, dann Piste 17</option>
+                <option value="tal">Eagle-Express hinunter (Talfahrt)</option>
                 <option value="gpx" hidden>Eigene Aufzeichnung</option>
               </select>
             </label>
@@ -80,24 +86,44 @@
           </div>
           <p id="test-meldung" role="status"></p>
         </section>
+        <section id="wegweiser" hidden aria-label="Weg finden">
+          <div id="weg-form">
+            <label>Von<select id="weg-von"></select></label>
+            <label>Nach<select id="weg-nach"></select></label>
+            <label class="haken"><input type="checkbox" id="weg-ohne-schwarz" /> Ohne schwarze Pisten</label>
+            <button type="button" class="weg-zu leise">Abbrechen</button>
+          </div>
+          <div id="weg-ergebnis" hidden>
+            <div class="zeile">
+              <p aria-live="polite"><strong id="weg-titel"></strong><span id="weg-zeit"></span></p>
+              <button type="button" id="weg-aendern">Ändern</button>
+              <button type="button" class="weg-zu">Beenden</button>
+            </div>
+            <ol id="weg-schritte"></ol>
+            <p class="klein" id="weg-hinweis"></p>
+          </div>
+          <p id="weg-meldung" role="alert"></p>
+        </section>
         <section id="info">
           <div id="zeichen" aria-hidden="true"></div>
           <div id="text" aria-live="polite">
             <p id="vor"></p>
             <h2 id="titel"></h2>
             <p id="nach"></p>
+            <a id="web" target="_blank" rel="noopener noreferrer" hidden>Website öffnen</a>
           </div>
           <button type="button" id="zu" aria-label="Schliessen" hidden>
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19" /></svg>
           </button>
+          <button type="button" id="hierhin" hidden>Weg hierhin</button>
           <div id="starts">
             <button type="button" id="standort-an">Standort anzeigen</button>
-            <button type="button" id="sim-start">Simulation</button>
           </div>
         </section>
         <footer>
           <p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>, Höhen © swisstopo</p>
           <button type="button" id="standort-aus" hidden>Standort aus</button>
+          <button type="button" id="sim-start">Simulation</button>
           <button type="button" id="test-an" aria-expanded="false" aria-controls="test">Testprotokoll</button>
         </footer>
       </aside>

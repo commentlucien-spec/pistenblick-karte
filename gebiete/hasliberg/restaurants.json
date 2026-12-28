@@ -1,0 +1,15 @@
+{
+  "quelle": "Orte © OpenStreetMap-Mitwirkende, Stand 28.12.2026. Öffnungszeiten sind nicht erfasst.",
+  "restaurants": [
+    { "id": "rest-alpentower", "name": "Alpen Tower", "ort": [46.737594, 8.25693], "osm": "node/5353281904" },
+    { "id": "rest-maegisalp", "name": "Restaurant Mägisalp", "ort": [46.749147, 8.236869], "osm": "way/287233719" },
+    { "id": "rest-kaeserstatt", "name": "Restaurant Käserstatt", "ort": [46.757337, 8.219129], "osm": "way/233730824", "web": "https://meiringen-hasliberg.ch/8/bergrestaurant-kaserstatt" },
+    { "id": "rest-haeaeggen", "name": "Hääggenstubeli", "ort": [46.754659, 8.253463], "osm": "node/4275461315", "web": "https://www.haeggen.ch/" },
+    { "id": "rest-gummen", "name": "Alphütte Gummen", "ort": [46.737311, 8.228044], "osm": "way/299078756", "web": "https://www.meiringen-hasliberg.ch/de/Winter/Restaurants/Alphutte_Gummen" },
+    { "id": "rest-balis", "name": "Alprestaurant Balis", "ort": [46.760424, 8.202716], "osm": "way/320207437", "web": "https://www.balis.ch/" },
+    { "id": "rest-bidmi", "name": "Restaurant Bidmi", "ort": [46.744166, 8.219503], "osm": "node/7777950180" },
+    { "id": "rest-baergbeizli", "name": "Bärgbeizli Bidmi", "ort": [46.745363, 8.219225], "osm": "node/7775621622", "web": "https://www.baergbeizli.ch/" },
+    { "id": "rest-reuti", "name": "Hotel Reuti", "ort": [46.732784, 8.20992], "osm": "way/294656649", "web": "https://hotelreuti.ch" },
+    { "id": "rest-panorama", "name": "Hotel Panorama", "ort": [46.732808, 8.207984], "osm": "way/536738618", "web": "https://panorama-hasliberg.ch/" }
+  ]
+}

@@ -1,18 +1,20 @@
 // Offline-Speicher. Die Dateiliste und die Kennung setzt vite.config.ts beim Bauen ein.
-const KENNUNG = 'dfbef416db54';
+const KENNUNG = 'd300608b870f';
 const DATEIEN = [
   "app.webmanifest",
   "assets/barlow-condensed-latin-700-normal-CFHEgImR.woff2",
   "assets/barlow-latin-500-normal-qb0mWLx0.woff2",
   "assets/barlow-latin-600-normal-DtvI2-pW.woff2",
   "assets/barlow-latin-700-normal-B52U5yrQ.woff2",
-  "assets/index-tKBH22qo.js",
-  "assets/simulation-DsvyDYVd.js",
-  "assets/simulation-pQKfOyKU.css",
+  "assets/index-B0rdZzl7.js",
+  "assets/simulation-D5gQ2Z50.css",
+  "assets/simulation-DpLAUU36.js",
   "gebiete/hasliberg/panorama.json",
   "gebiete/hasliberg/panorama.svg",
+  "gebiete/hasliberg/restaurants.json",
   "gebiete/hasliberg/status.json",
   "gebiete/hasliberg/strecken.json",
+  "gebiete/hasliberg/wege.json",
   "icon-180.png",
   "icon-192.png",
   "icon-512.png",
